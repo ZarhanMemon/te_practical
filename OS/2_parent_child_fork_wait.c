@@ -184,3 +184,7 @@ int main(){
 
     return 0;
 }
+
+// run:
+// gcc exp2_os.c -o exp2_os
+// ./exp2_os
