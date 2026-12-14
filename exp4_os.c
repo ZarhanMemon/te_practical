@@ -52,6 +52,11 @@ int main(){
         pthread_join( p[i], NULL );
     }
 
+    for (int i = 0; i < 5; i++){
+        sem_destroy(&forks[i]);
+    }
+    sem_destroy(&room);
+
     return 0;
 }
 
