@@ -47,7 +47,7 @@ gb_predict = m2.predict(X_test)
 
 
 accuracy_dt = accuracy_score(y_test, dt_predict)
-precision_dt = precision_score(y_test, dt_predict , average="weighted")
+precision_dt = precision_score(y_test, dt_predict  )
 recall_dt = recall_score(y_test, dt_predict ,  average="weighted")
 f1_dt = f1_score(y_test, dt_predict,  average="weighted")
 
@@ -68,9 +68,9 @@ print(cm_dt)
 
 
 accuracy_gb = accuracy_score(y_test, gb_predict)
-precision_gb = precision_score(y_test, gb_predict , average="weighted")
-recall_gb = recall_score(y_test, gb_predict,  average="weighted")
-f1_gb = f1_score(y_test, gb_predict ,  average="weighted")
+precision_gb = precision_score(y_test, gb_predict  )
+recall_gb = recall_score(y_test, gb_predict)
+f1_gb = f1_score(y_test, gb_predict )
 
 print("\n GNB Results")
 print("Accuracy :", accuracy_gb)
