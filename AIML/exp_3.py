@@ -1,4 +1,3 @@
-# Greedy Best First Search (GBFS) and A* Search Algorithm Implementation
 
 
 import heapq

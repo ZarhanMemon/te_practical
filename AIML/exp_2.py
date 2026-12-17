@@ -14,63 +14,62 @@ graph = {
     'J': []
 }
 
-#===============================================
 
 from collections import deque
 
 def bfs(graph, start, goal):
     
-    queue = deque([[start]])    # Queue stores paths (FIFO)
-    visited = set()             # Track visited nodes
-    nodes_explored = 0          # Counter for explored nodes
+    queue = deque([[start]])     
+    visited = set()            
+    nodes_explored = 0          
 
-    while queue:                        # Loop until queue is empty
-        path = queue.popleft()          # Get oldest path from front
-        current = path[-1]               # Get last node of path
+    while queue:                       
+        path = queue.popleft()        
+        current = path[-1]               
 
-        if current in visited:       # Skip if already visited
+        if current in visited:        
             continue
         
-        visited.add(current)        # Mark node as visited
-        nodes_explored += 1             # Increment counter
+        visited.add(current)         
+        nodes_explored += 1              
         print("Explored:", current)
 
-        if current == goal:             # Check if goal is reached
+        if current == goal:             
             return path, nodes_explored
         
-        for childrens in graph[current]:         # Check all neighbour/childrens
-            if childrens not in visited:            # If childrens is new
-                queue.append(path + [childrens])     # Add new path to back
+        for childrens in graph[current]:          
+            if childrens not in visited:            
+                queue.append(path + [childrens])      
         
-    return None, nodes_explored # Return if no path found
+    return None, nodes_explored  
 
 
 
 
 def dfs(graph, start, goal):
-    stack = [[start]]                # Stack stores paths (LIFO)
-    visited = set()                  # Track visited nodes
-    nodes_explored = 0               # Counter for explored nodes
+    stack = [[start]]                 
+    visited = set()                  
+    nodes_explored = 0                
 
-    while stack:                     # Loop until stack is empty
-        path = stack.pop()           # Get newest path from top
-        current = path[-1]           # Get last node of path
+    while stack:                    
+        path = stack.pop()            
+        current = path[-1]            
 
-        if current in visited:      # Skip if already visited
+        if current in visited:       
             continue
 
-        visited.add(current)        # Mark node as visited
-        nodes_explored += 1         # Increment counter
+        visited.add(current)        
+        nodes_explored += 1          
         print("Explored:", current)
 
-        if current == goal:                 # Check if goal is reached
+        if current == goal:                  
             return path, nodes_explored
         
-        for childrens in graph[current]:            # Check all neighbour/childrens
-            if childrens not in visited:            # If childrens is new
-                stack.append(path + [childrens])    # Push new path to top
+        for childrens in graph[current]:             
+            if childrens not in visited:            
+                stack.append(path + [childrens])     
         
-    return None, nodes_explored                  # Return if no path found
+    return None, nodes_explored                   
 
 
 
@@ -80,7 +79,6 @@ import time
 
 
 print("----- BFS -----")  
-# from left -> right 
 
 t = time.perf_counter()
 
@@ -93,10 +91,8 @@ print("Nodes explored:", nodes_explored1)
 print("Time taken by bfs:", bfs_time, "sec")
 
 
-#====
 
 print("\n----- DFS -----")   
-# starts from (A) - Rightmost branch (C) --> Leftmost branch (B) 
 
 t = time.perf_counter()
 

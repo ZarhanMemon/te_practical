@@ -36,7 +36,7 @@ result = forward_chaining(facts, rules)
 print("Known facts after forward chaining:", result)
 
 
-#====================================
+
 
 
 def backward_chaining( goal , facts , rules):
