@@ -64,7 +64,7 @@ print(df[["Annual Income (k$)",
           "KMeans_Cluster"]].head())
 
 
-# Visualize K-Means clusters
+
 plt.scatter(
     X_scaled[:, 0],
     X_scaled[:, 1],
@@ -116,32 +116,3 @@ print(df[[
 print("\nClustering completed successfully.")
 
 
-
-
-Output:-
-
-Dataset loaded successfully
-   CustomerID  Genre  Age  Annual Income (k$)  Spending Score (1-100)
-0           1   Male   19                  15                      39
-1           2   Male   21                  15                      81
-2           3   Male   20                  16                       6
-3           4   Male   23                  16                      77
-4           5   Male   31                  17                      40
-
-K-Means Clusters:
-   Annual Income (k$)  Spending Score (1-100)  KMeans_Cluster
-0                  15                      39              4
-1                  15                      81              1
-2                  16                       6              3
-3                  16                      77              1
-4                  17                      40              4
-
-Hierarchical Clusters:
-   Annual Income (k$)  Spending Score (1-100)  Hierarchical_Cluster
-0                  15                      39                    2
-1                  15                      81                    4
-2                  16                       6                    0
-3                  16                      77                    4
-4                  17                      40                    2
-
-Clustering completed successfully.
